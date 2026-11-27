@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPF30053 — Financial Mathematics Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js v4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Chart.js Annotation Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <span class="nav-course-code">DPF30053</span>
+      <span class="nav-course-name">Financial Mathematics</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#table">Data Table</a></li>
+      <li><a href="#graph">Graph</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO HEADER ===== -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Financial Mathematics Dashboard</h1>
+      <p class="hero-subtitle">DPF30053 &mdash; Cost, Revenue, Profit &amp; Break-Even Analysis</p>
+      <p class="hero-lecturers">Lecturers: Roslina binti Ameerudin &nbsp;|&nbsp; Zakiah binti Shafie</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== SECTION 1: SUMMARY ===== -->
+    <section id="summary" class="section">
+      <h2 class="section-title">Summary</h2>
+      <p class="section-desc">Key financial metrics based on the current calculator inputs.</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">💰</div>
+          <div class="card-label">Total Revenue (TR)</div>
+          <div class="card-value" id="cardTR">RM 0.00</div>
+          <div class="card-formula">P &times; q</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <div class="card-label">Total Cost (TC)</div>
+          <div class="card-value" id="cardTC">RM 0.00</div>
+          <div class="card-formula">FC + (VC &times; q)</div>
+        </div>
+        <div class="card card-profit-loss">
+          <div class="card-icon">📊</div>
+          <div class="card-label">Profit / Loss</div>
+          <div class="card-value" id="cardProfit">RM 0.00</div>
+          <div class="card-status" id="cardStatus">Break-Even</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <div class="card-label">BEP in Units</div>
+          <div class="card-value" id="cardBEPUnits">0 units</div>
+          <div class="card-formula">FC &divide; (P &minus; VC)</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">💵</div>
+          <div class="card-label">BEP in Ringgit</div>
+          <div class="card-value" id="cardBEPRM">RM 0.00</div>
+          <div class="card-formula">BEP units &times; P</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2: BEP CALCULATOR ===== -->
+    <section id="calculator" class="section section-alt">
+      <h2 class="section-title">BEP Calculator</h2>
+      <p class="section-desc">Enter your business values below. All results update instantly.</p>
+
+      <div class="preset-buttons">
+        <span class="preset-label">Quick Presets:</span>
+        <button class="btn-preset" onclick="loadPreset('bakery')">🧁 Bakery Example</button>
+        <button class="btn-preset" onclick="loadPreset('software')">💾 Software License</button>
+        <button class="btn-preset" onclick="loadPreset('coffee')">☕ Coffee Shop</button>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-inputs">
+          <h3>Inputs</h3>
+          <div class="input-group">
+            <label for="inputP">Selling Price per Unit (P)</label>
+            <div class="input-wrap"><span class="input-prefix">RM</span><input type="number" id="inputP" min="0" step="0.01" value="50" /></div>
+          </div>
+          <div class="input-group">
+            <label for="inputVC">Variable Cost per Unit (VC)</label>
+            <div class="input-wrap"><span class="input-prefix">RM</span><input type="number" id="inputVC" min="0" step="0.01" value="20" /></div>
+          </div>
+          <div class="input-group">
+            <label for="inputFC">Fixed Costs (FC)</label>
+            <div class="input-wrap"><span class="input-prefix">RM</span><input type="number" id="inputFC" min="0" step="0.01" value="3000" /></div>
+          </div>
+          <div class="input-group">
+            <label for="inputQ">Quantity Produced/Sold (q)</label>
+            <div class="input-wrap"><span class="input-prefix">qty</span><input type="number" id="inputQ" min="0" step="1" value="150" /></div>
+          </div>
+          <div class="input-error" id="inputError"></div>
+        </div>
+
+        <div class="calc-results">
+          <h3>Results</h3>
+          <div class="results-grid">
+            <div class="result-item">
+              <span class="result-label">Contribution Margin (CM)</span>
+              <span class="result-value" id="resCM">RM 0.00</span>
+              <span class="result-formula">P &minus; VC</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Contribution Margin Ratio (CMR)</span>
+              <span class="result-value" id="resCMR">0.00%</span>
+              <span class="result-formula">(CM &divide; P) &times; 100</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Total Cost (TC)</span>
+              <span class="result-value" id="resTC">RM 0.00</span>
+              <span class="result-formula">FC + (VC &times; q)</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Total Revenue (TR)</span>
+              <span class="result-value" id="resTR">RM 0.00</span>
+              <span class="result-formula">P &times; q</span>
+            </div>
+            <div class="result-item result-highlight">
+              <span class="result-label">Profit / Loss</span>
+              <span class="result-value" id="resProfit">RM 0.00</span>
+              <span class="result-formula">TR &minus; TC</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Break-Even Point (Units)</span>
+              <span class="result-value" id="resBEPUnits">0 units</span>
+              <span class="result-formula">FC &divide; CM</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Break-Even Point (RM)</span>
+              <span class="result-value" id="resBEPRM">RM 0.00</span>
+              <span class="result-formula">BEP units &times; P</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 3: DATA TABLE ===== -->
+    <section id="table" class="section">
+      <h2 class="section-title">Cost &amp; Revenue Table</h2>
+      <p class="section-desc">Auto-generated from q = 0 to 2 &times; BEP. The <span class="legend-bep">highlighted row</span> is the Break-Even Point.</p>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>Units Sold (q)</th>
+              <th>Fixed Cost (RM)</th>
+              <th>Variable Cost (RM)</th>
+              <th>Total Cost (RM)</th>
+              <th>Total Revenue (RM)</th>
+              <th>Profit / Loss (RM)</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 4: GRAPH ===== -->
+    <section id="graph" class="section section-alt">
+      <h2 class="section-title">Break-Even Analysis Graph</h2>
+      <p class="section-desc">Visual representation of TR, TC, Variable Cost and Fixed Cost lines. The intersection marks the Break-Even Point.</p>
+      <div class="chart-container">
+        <canvas id="bepChart"></canvas>
+      </div>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#2563eb"></span>Total Revenue (TR)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#dc2626"></span>Total Cost (TC)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ea580c"></span>Variable Cost (VC)</span>
+        <span class="legend-item"><span class="legend-dot legend-dashed" style="background:#6b7280"></span>Fixed Cost (FC)</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>DPF30053 Financial Mathematics &mdash; December 2025/2026</p>
+    <p>Roslina binti Ameerudin &nbsp;&bull;&nbsp; Zakiah binti Shafie</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

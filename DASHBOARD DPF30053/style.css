@@ -1,0 +1,545 @@
+/* ======================================================
+   DPF30053 Financial Mathematics Dashboard — style.css
+   ====================================================== */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --primary:        #1a3a5c;
+  --primary-light:  #22527a;
+  --accent:         #f5a623;
+  --accent-dark:    #d4891a;
+  --bg:             #f4f6f9;
+  --surface:        #ffffff;
+  --surface-alt:    #eef1f6;
+  --border:         #d1d9e0;
+  --text:           #1a2535;
+  --text-muted:     #5a6b7d;
+  --profit:         #16a34a;
+  --profit-bg:      #dcfce7;
+  --loss:           #dc2626;
+  --loss-bg:        #fee2e2;
+  --bep:            #d97706;
+  --bep-bg:         #fef3c7;
+  --nav-height:     64px;
+  --radius:         10px;
+  --shadow:         0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg:      0 4px 24px rgba(0,0,0,0.12);
+  --font:           -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.65;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Navigation ---------- */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.nav-course-code {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.nav-course-name {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.75);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.18s, color 0.18s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+/* ---------- Hero Header ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff;
+  padding: 3.5rem 2rem 3rem;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.hero-lecturers {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.65);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-alt {
+  background: var(--surface-alt);
+  max-width: 100%;
+  padding: 3rem 0;
+}
+
+.section-alt > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.section-alt .section-title,
+.section-alt .section-desc,
+.section-alt .preset-buttons,
+.section-alt .calc-layout,
+.section-alt .chart-container,
+.section-alt .chart-legend {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--accent);
+  display: inline-block;
+}
+
+.section-desc {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  margin-bottom: 1.8rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- Summary Cards ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.card-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.3rem;
+}
+
+.card-formula {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.card-status {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--bep-bg);
+  color: var(--bep);
+}
+
+.card-status.profit  { background: var(--profit-bg); color: var(--profit); }
+.card-status.loss    { background: var(--loss-bg);   color: var(--loss); }
+.card-status.breakeven { background: var(--bep-bg);  color: var(--bep); }
+
+.card-profit-loss .card-value.profit { color: var(--profit); }
+.card-profit-loss .card-value.loss   { color: var(--loss); }
+.card-profit-loss .card-value.breakeven { color: var(--bep); }
+
+/* ---------- Preset Buttons ---------- */
+.preset-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.8rem;
+}
+
+.preset-label {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.btn-preset {
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-preset:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---------- Calculator Layout ---------- */
+.calc-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .calc-layout { grid-template-columns: 1fr; }
+}
+
+.calc-inputs,
+.calc-results {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.calc-inputs h3,
+.calc-results h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+}
+
+/* ---------- Input Groups ---------- */
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.input-wrap:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26,58,92,0.12);
+}
+
+.input-prefix {
+  background: var(--surface-alt);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-right: 1.5px solid var(--border);
+  min-width: 44px;
+  text-align: center;
+}
+
+.input-wrap input[type="number"] {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-family: var(--font);
+  background: transparent;
+  color: var(--text);
+}
+
+.input-error {
+  margin-top: 0.8rem;
+  color: var(--loss);
+  font-size: 0.85rem;
+  font-weight: 500;
+  min-height: 1.2em;
+}
+
+/* ---------- Results Grid ---------- */
+.results-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg);
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  gap: 0.5rem;
+}
+
+.result-item.result-highlight {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.result-item.result-highlight .result-label,
+.result-item.result-highlight .result-formula {
+  color: rgba(255,255,255,0.75);
+}
+
+.result-item.result-highlight .result-value {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.result-label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.result-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.result-formula {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* ---------- Data Table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+#dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+#dataTable thead {
+  background: var(--primary);
+  color: #fff;
+}
+
+#dataTable thead th {
+  padding: 0.85rem 1rem;
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.3px;
+}
+
+#dataTable thead th:first-child {
+  text-align: left;
+}
+
+#dataTable tbody tr td {
+  padding: 0.65rem 1rem;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+
+#dataTable tbody tr td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+#dataTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#dataTable tbody tr:hover { background: var(--surface-alt); }
+
+.row-loss td                      { color: var(--text); }
+.row-loss td:last-child           { color: var(--loss); font-weight: 600; }
+.row-bep                          { background: var(--bep-bg) !important; font-weight: 700; }
+.row-bep td                       { color: var(--bep); font-weight: 700; }
+.row-profit td:last-child         { color: var(--profit); font-weight: 600; }
+
+.legend-bep {
+  display: inline-block;
+  background: var(--bep-bg);
+  color: var(--bep);
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Chart ---------- */
+.chart-container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  position: relative;
+  height: 480px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 1rem;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dashed {
+  border-radius: 2px;
+  height: 4px;
+  width: 20px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--primary);
+  color: rgba(255,255,255,0.65);
+  text-align: center;
+  padding: 1.6rem 2rem;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .hero-content h1 { font-size: 1.5rem; }
+  .nav-course-name { display: none; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 2rem 1rem; }
+  #navbar { padding: 0 1rem; }
+  .nav-links a { padding: 0.3rem 0.6rem; font-size: 0.82rem; }
+}
